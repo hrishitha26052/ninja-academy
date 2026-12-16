@@ -1,0 +1,12 @@
+services:
+  ninja-academy:
+    build: .
+    container_name: ninja-academy
+    ports:
+      - "8000:8000"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8000
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-6-luna}
+    restart: unless-stopped

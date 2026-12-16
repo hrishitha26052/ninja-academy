@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11132a">
+  <title>Ninja Academy | Learn with your favorite characters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#top" aria-label="Ninja Academy home"><span class="brand-mark">忍</span><span>NINJA<span class="brand-light">ACADEMY</span></span></a>
+      <div class="village-chip"><span class="leaf">✦</span> YOUR STUDY VILLAGE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-view="learn"><span>◈</span> Learn</button>
+        <button class="nav-item" data-view="session"><span>☰</span> Doubt session <i class="session-dot"></i></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-card"><div class="mini-icon">📚</div><div><strong>One chapter at a time</strong><small>Pick a guide and begin.</small></div></div>
+        <div class="disclaimer">A fan-made learning prototype. Not affiliated with the anime or its creators.</div>
+      </div>
+    </aside>
+
+    <main id="top" class="main-area">
+      <header class="topbar"><div class="mobile-brand"><span class="brand-mark">忍</span> Ninja Academy</div><div class="topbar-right"><span class="live-dot"></span><span>YOUR LEARNING SPACE</span><span class="avatar-small">🍥</span></div></header>
+      <div class="content-wrap">
+        <section class="intro-row">
+          <div><div class="eyebrow"><span>✦</span> YOUR NEXT TRAINING ARC</div><h1>Learn it your way.</h1><p>Choose a character, pick a chapter, and start learning together.</p></div>
+          <div class="streak-pill"><span>⚡</span><div><b id="streak-count">1</b><small>DAY STREAK</small></div></div>
+        </section>
+
+        <section class="character-section">
+          <div class="section-heading"><div><span class="step-label">01 / CHOOSE YOUR SENSEI</span><h2>Who’s teaching today?</h2></div><div class="character-filter" role="tablist" aria-label="Character universe"><button class="filter-button active" data-filter="all">All characters</button><button class="filter-button" data-filter="Naruto">Naruto</button><button class="filter-button" data-filter="Jujutsu Kaisen">Jujutsu Kaisen</button><button class="filter-button" data-filter="One Piece">One Piece</button></div></div>
+          <div class="character-grid" id="character-grid" aria-label="Choose a character"></div>
+        </section>
+
+        <section class="learning-grid">
+          <div class="setup-card">
+            <div class="section-heading compact"><div><span class="step-label">02 / SET YOUR MISSION</span><h2>What are we learning?</h2></div><span class="scroll-mark">↘</span></div>
+            <div class="field-row">
+              <label>GRADE<select id="grade-select"><option value="6">Grade 6</option><option value="7">Grade 7</option><option value="8">Grade 8</option><option value="9">Grade 9</option><option value="10">Grade 10</option></select></label>
+              <label>SUBJECT<select id="subject-select"><option>Mathematics</option><option>Science</option><option>English</option><option>Social Science</option></select></label>
+            </div>
+            <label class="chapter-label">CHAPTER<select id="chapter-select"></select></label>
+            <button id="teach-button" class="primary-button">Start this lesson <span>→</span></button>
+            <div class="scope-note">Chapter examples are a starting set. You can ask about any topic in the doubt chat.</div>
+          </div>
+
+          <div class="sensei-card" id="sensei-card">
+            <div class="sensei-orbit orbit-one"></div><div class="sensei-orbit orbit-two"></div>
+            <div class="sensei-top"><span class="tag">YOUR SENSEI</span><button class="audio-toggle" id="audio-toggle" aria-pressed="false" title="Toggle spoken answers">🔈 <span>VOICE OFF</span></button></div>
+            <div class="sensei-portrait" id="sensei-portrait" aria-hidden="true"><span class="portrait-emoji">🥷</span><span class="portrait-spark">✦</span></div>
+            <div class="sensei-info"><span class="sensei-series" id="sensei-series">NARUTO</span><h2 id="sensei-name">Kakashi Hatake</h2><p id="sensei-method">Calm, clear steps. A little dry humor when the lesson needs it.</p><button type="button" id="profile-button" class="profile-link">View teaching profile <span>↗</span></button></div>
+            <div class="quote-line"><span>❝</span><span id="sensei-quote">Let’s take it one step at a time.</span></div>
+          </div>
+        </section>
+
+        <section class="lesson-chat-grid" id="lesson-area">
+          <article class="lesson-card" id="lesson-card">
+            <div class="lesson-header"><div><span class="step-label">YOUR LESSON</span><h2 id="lesson-title">Ready when you are</h2></div><span class="lesson-badge">📖 CHAPTER GUIDE</span></div>
+            <div id="lesson-content" class="lesson-content empty-lesson"><div class="empty-symbol">巻</div><p>Choose your grade, subject, and chapter, then hit <b>Start this lesson</b>. Your sensei will break it down for you.</p></div>
+          </article>
+
+          <section class="chat-card" id="chat-card">
+            <div class="chat-header"><div class="chat-avatar" id="chat-avatar">🥷</div><div><b>Ask your sensei</b><small id="chat-subtitle">Your doubt session is saved on this device</small></div><button class="clear-button" id="clear-chat" title="Clear this session">↻</button></div>
+            <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+            <form class="chat-input-row" id="chat-form"><button type="button" class="mic-button" id="mic-button" title="Speak your question" aria-label="Speak your question">🎙</button><input id="question-input" type="text" placeholder="Ask a doubt about this chapter…" autocomplete="off" aria-label="Type your question"><button class="send-button" type="submit" aria-label="Send question">↑</button></form>
+            <div class="input-hint" id="mic-hint">Press the mic to speak, or type your doubt</div>
+          </section>
+        </section>
+        <footer>Built for curious minds, one training arc at a time <span>✦</span></footer>
+      </div>
+    </main>
+  </div>
+  <dialog class="profile-dialog" id="profile-dialog" aria-labelledby="profile-name">
+    <button class="profile-close" id="profile-close" aria-label="Close profile">×</button>
+    <div class="profile-portrait" id="profile-portrait">🥷</div>
+    <div class="profile-details"><span class="sensei-series" id="profile-series">NARUTO</span><h2 id="profile-name">Kakashi Hatake</h2><span class="profile-tagline" id="profile-tagline"></span><h3>How this sensei teaches</h3><p id="profile-method"></p><div class="profile-quote"><span>❝</span><span id="profile-quote"></span></div><small id="profile-image-credit"></small><small>Fan-made teaching persona · not an official character profile</small></div>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="characters.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

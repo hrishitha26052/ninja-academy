@@ -1,0 +1,12 @@
+{
+  "name": "ninja-academy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A character-inspired AI study tutor for grades 6 to 10",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
